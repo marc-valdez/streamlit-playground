@@ -1,6 +1,15 @@
 import streamlit as sl
 import pandas as pd
 
+sl.markdown("""
+<style>
+.stMainMenu.st-emotion-cache-czk5ss.e1vxtby88
+{
+    visibility: hidden;
+}
+</style>
+""", unsafe_allow_html=True)
+
 sl.title("Streamlit Playground")
 sl.subheader("Learning Streamlit")
 
