@@ -1,4 +1,5 @@
 import streamlit as sl
+import pandas as pd
 
 sl.title("Streamlit Playground")
 sl.subheader("Learning Streamlit")
@@ -23,3 +24,13 @@ def func():
     return 0
 """
 sl.code(code)
+
+sl.write("---")
+sl.write("## This is a Swiss Army Knife")
+
+sl.metric(label="Positive Wind Speed", value="120ms⁻¹", delta="1.2ms⁻¹")
+sl.metric(label="Negative Wind Speed", value="120ms⁻¹", delta="-1.2ms⁻¹")
+
+table=pd.DataFrame({"Column 1": [1, 2, 3, 4, 5, 6], "Column 2": [11, 12, 13, 14, 15, 16]})
+sl.table(table)
+sl.dataframe(table)
