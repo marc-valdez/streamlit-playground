@@ -1,5 +1,7 @@
 import streamlit as sl
 import pandas as pd
+import time as t
+from datetime import time
 
 sl.markdown("""
 <style>
@@ -95,11 +97,31 @@ name = sl.text_input("Please enter your name.")
 
 bio = sl.text_area("Write a little about yourself", max_chars=300)
 
+sl.write("# Datetime Input")
+alarm = sl.datetime_input("Set a reminder.")
+
 sl.write("# Date Input")
 date = sl.date_input("When were you born?")
 
-sl.write("# Time Input")
-time = sl.time_input("At what time were you born?")
+def converter(value: str):
+    m, s, mm = value.split(":")
+    tot = int(m)*60+int(s)
+    return tot
 
-sl.write("# Datetime Input")
-alarm = sl.datetime_input("Set a reminder.")
+sl.write("# Time Input")
+val = sl.time_input("How many seconds do you last?", value=time(minute=0, second=0), step=60)
+if str(val) == "00:00:00":
+    sl.write("Please be honest.")
+else:
+    print(val)
+    sec = converter(str(val))
+    sl.write(f"You will die in {sec} seconds.")
+
+    bar = sl.progress(0)
+    per = sec/100
+    status = sl.empty()
+    for i in range(100):
+        bar.progress(i+1)
+        status.write(f"{str(i+1)}%")
+        t.sleep(per)
+
