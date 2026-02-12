@@ -49,3 +49,34 @@ sl.write("# Media")
 sl.image("./media/astolfo.webp", caption="Astolfo", width=128)
 sl.audio("./media/rizz-sound-effect.mp3")
 sl.video("./media/foxy.mp4")
+
+sl.write("---")
+sl.write("# Checkbox")
+def onCheckboxChange():
+    print(sl.session_state.gay)
+
+gay_state = sl.checkbox(label="I am not gay.", value=0, key="gay", on_change=onCheckboxChange)
+if gay_state:
+    sl.write("You are gay.")
+else:
+    sl.write("You are in denial.")
+
+sl.write("# Radiobutton")
+admission = sl.radio("Do you like men?", options=("Yes", "No"))
+if admission is "Yes":
+    sl.write("I told you so.")
+else:
+    sl.write("Keep coping.")
+
+sl.write("# Button")
+def onButtonClicked():
+    print("Button Clicked!")
+button = sl.button("Click Me!", on_click=onButtonClicked)
+
+sl.write("# Select Box")
+select = sl.selectbox(label="Dropdown Menu", options=("Option 1", "Option 2", "Option 3"))
+sl.write(f"You chose {select}")
+
+sl.write("# Multiselect Box")
+multiselect = sl.multiselect(label="Multiselect Menu", options=("Option 1", "Option 2", "Option 3"))
+sl.write(f"You chose {multiselect}")
