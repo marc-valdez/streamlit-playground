@@ -63,7 +63,7 @@ else:
 
 sl.write("# Radiobutton")
 admission = sl.radio("Do you like men?", options=("Yes", "No"))
-if admission is "Yes":
+if admission == "Yes":
     sl.write("I told you so.")
 else:
     sl.write("Keep coping.")
@@ -80,3 +80,26 @@ sl.write(f"You chose {select}")
 sl.write("# Multiselect Box")
 multiselect = sl.multiselect(label="Multiselect Menu", options=("Option 1", "Option 2", "Option 3"))
 sl.write(f"You chose {multiselect}")
+
+sl.write("---")
+sl.write("# Slider")
+def onSliderChange():
+    print(slider_value)
+slider_value = sl.slider(label="This is a slider.", value=69, min_value=-420, max_value=420, on_change=onSliderChange)
+
+sl.write("# Select Slider")
+sl.select_slider(label="This is a select slider.", options=["Straight", "Asexual", "Gay"])
+
+sl.write("# Form Input")
+name = sl.text_input("Please enter your name.")
+
+bio = sl.text_area("Write a little about yourself", max_chars=300)
+
+sl.write("# Date Input")
+date = sl.date_input("When were you born?")
+
+sl.write("# Time Input")
+time = sl.time_input("At what time were you born?")
+
+sl.write("# Datetime Input")
+alarm = sl.datetime_input("Set a reminder.")
